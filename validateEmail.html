@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation</title>
+    <style>
+       body{
+            font-family: Arial, sans-serif;
+            background-color: darkblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container{
+            background-color: black;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 30px;
+        }
+        input[type=text]{
+            padding: 10px;
+            width: 250px;
+            margin-right: 10px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            background: #23272f;
+            color: #f0f2f5;
+        }
+        button{
+            padding: 10px 20px;
+            border: none;
+            background-color: #0056b3;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #003366;
+        }
+        #result {
+            margin-top: 18px;
+            font-size: 1.1em;
+            min-height: 24px;
+        }
+        .error {
+            color: #ff4d4f;
+        }
+        .success {
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Email Validation</h2>
+        <p>enter your email id for validation</p>
+        <form onsubmit="return validateEmail()">
+            <input type="text" id="emailInput" placeholder="eg., example@gmail.com">
+            <button type="submit">Validate</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <script>
+        function validateEmail(){
+            let email=document.getElementById('emailInput').value;
+            let result=document.getElementById('result');
+            result.textContent="";
+            result.className="";
+            if(email==""){
+                result.textContent="Email address field cannot be empty. Please enter your email.";
+                result.className="error";
+                return false;
+            }
+            if(email.indexOf('@')==-1 | email.indexOf('.')==-1){
+                result.textContent ="Invalid Email Address! Please ensure it contains both '@' and '.' characters and re-enter it.";
+                result.className="error";
+                return false;            
+            }
+            result.textContent="Email address is valid!";
+            result.className="success";
+            return false;
+        }
+    </script>
+</body>
+</html>
